@@ -2,6 +2,8 @@
 
 Hu 等人（2020）的正式实验中，Good-self 的行为优势和漂移率差异能否复现？R 脚本复现 Figure 3A–C，三份 DockerHDDM Notebook 分别拟合 Matching、Identity 和 Valence，复现 Figure 4A–C。
 
+第一部分保留原始复现设定。Matching 的 8 个非决策时间与[第二部分](../02_reanalysis_2026/README.md)及[第三部分](../03_alternative_mechanisms/README.md)按形状共享的 4 个非决策时间分开报告。
+
 | 分析入口 | 图及结果 |
 | --- | --- |
 | [01_behavior.R](scripts/01_behavior.R) | [Figure 3A](outputs/behavior/Figure_3A.pdf) · [3B](outputs/behavior/Figure_3B.pdf) · [3C](outputs/behavior/Figure_3C.pdf) · [ANOVA](outputs/behavior/anova.csv) · [Bayes factor](outputs/behavior/bayes_models.csv) · [计划对比](outputs/behavior/planned_contrasts.csv) |

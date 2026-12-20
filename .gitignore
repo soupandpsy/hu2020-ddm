@@ -13,3 +13,8 @@ __pycache__/
 /03_alternative_mechanisms/outputs/levy/*/checkpoints/epoch_*.weights.h5
 !/03_alternative_mechanisms/outputs/levy/individual_window_recovery_optimization/checkpoints/epoch_30.weights.h5
 /03_alternative_mechanisms/outputs/levy/*/individual_posterior.weights.h5
+
+/02_reanalysis_2026/outputs/*/chains/
+/02_reanalysis_2026/outputs/*/heldout_predictions.csv.gz
+/03_alternative_mechanisms/outputs/*/*/heldout_predictions.csv.gz
+/03_alternative_mechanisms/outputs/levy/*/training_setup.npz
