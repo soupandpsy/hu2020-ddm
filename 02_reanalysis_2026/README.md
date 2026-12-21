@@ -17,7 +17,7 @@ Hu 等人（2020）正式实验的 Matching 任务中，好／坏 × 自我／�
 
 ## 实测行为与预测
 
-[四面板图](outputs/ndt_by_shape/observed_crf_caf.pdf) · [平衡 CRF 和 CAF](outputs/ndt_by_shape/observed_crf_caf.csv) · [分刺激比例](outputs/ndt_by_shape/observed_crf_caf_by_stimulus.csv) · [差值和区间](outputs/ndt_by_shape/observed_crf_caf_contrasts.csv)
+[平衡 CRF 和 CAF](outputs/ndt_by_shape/observed_crf_caf.csv) · [分刺激比例](outputs/ndt_by_shape/observed_crf_caf_by_stimulus.csv) · [差值和区间](outputs/ndt_by_shape/observed_crf_caf_contrasts.csv)
 
 42 人的 19,599 个拟合试次在被试、形状和刺激内分四组。最快一组中，Good-self 相对 Bad-self 的命中率高 16.70 个百分点，误报率高 8.35 个百分点。两类刺激等权时，选择 Match 的比例高 12.52 个百分点，逐点 95% 配对 Bootstrap 区间为 [8.04, 16.81]。重抽 10,000 次，未校正多重比较。这些差值不能单独识别偏差来源。
 
@@ -42,9 +42,9 @@ Good-self 和 Bad-self 的组层起点分别为 0.5875 和 0.5477。两者的起
 
 ### 条件反应函数
 
-- [预设参数的选择率](outputs/ndt_by_shape/forward_crf_levels.pdf)和[实测与理论效价差](outputs/ndt_by_shape/forward_crf.pdf)展示固定参数下的理论预测。
-- [M2 单参数模拟](outputs/ndt_by_shape/single_parameter_crf_overlay.pdf)使用每条链的 25 组个人后验参数。各列对应四种形状，三行依次呈现合并选择率、命中率和误报率。灰线为个人参考，彩线分别替换起点、漂移偏移和刺激敏感度。[模拟差值](outputs/ndt_by_shape/single_parameter_crf_contrasts.pdf)
-- [留出 CRF](outputs/ndt_by_shape/heldout_crf.pdf)使用各模型的完整后验参数预测同一批被试的 4,929 个留出试次。[分刺激差值表](outputs/ndt_by_shape/heldout_crf_contrasts.csv)
+- [Good-self 与 Bad-self 的实测及模拟选择率差](outputs/ndt_by_shape/single_parameter_crf_contrasts.pdf)按反应时从快到慢分为四组。左列为命中率差，右列为误报率差。上排为实测差及逐点 95% 配对 Bootstrap 区间。下排为 M2 中分别改变 z、v、dc 的模拟差及逐点 95% 模拟区间。三项效应不能相加。[模拟差值表](outputs/ndt_by_shape/single_parameter_crf_contrasts.csv)
+- 理论预测保留[预设参数的选择率](outputs/ndt_by_shape/forward_crf_levels.csv)和[理论效价差](outputs/ndt_by_shape/forward_crf.csv)。四种形状的单参数模拟分别保存[分刺激结果](outputs/ndt_by_shape/single_parameter_crf.csv)和[合并结果](outputs/ndt_by_shape/single_parameter_crf_pooled.csv)。
+- [留出 CRF 表](outputs/ndt_by_shape/heldout_crf.csv)按形状和反应时分位组列出 4,929 个留出试次的实测选择比例、预测中位数和 95% 预测区间。[分刺激差值表](outputs/ndt_by_shape/heldout_crf_contrasts.csv)
 
 ### 拟合与留出预测
 
@@ -58,7 +58,9 @@ Good-self 和 Bad-self 的组层起点分别为 0.5875 和 0.5477。两者的起
 
 M2 的平均 DIC 较低。M1 的节点级 PPC-MSE 和本次留出划分的三项 MAE 略低。这些预测误差差值仅描述本次留出划分。两模型均未显式建模作答截止时间。
 
-[分链评分](outputs/ndt_by_shape/fit_model_comparison_by_chain.csv) · [拟合指标](outputs/ndt_by_shape/fit_model_comparison.csv) · [留出误差](outputs/ndt_by_shape/heldout_prediction.csv) · [八条件联合密度](outputs/ndt_by_shape/heldout_rt_density_by_condition.pdf)
+[分链评分](outputs/ndt_by_shape/fit_model_comparison_by_chain.csv) · [拟合指标](outputs/ndt_by_shape/fit_model_comparison.csv) · [留出误差](outputs/ndt_by_shape/heldout_prediction.csv) · [分条件 P90 预测误差](outputs/ndt_by_shape/heldout_p90_signed_error.csv)
+
+[八条件联合密度](outputs/ndt_by_shape/heldout_rt_density_by_condition.pdf)采用 10 毫秒分箱，横轴显示 0–2 秒。密度和预测误差均使用完整反应时范围计算。
 
 ### 参数与模型恢复
 

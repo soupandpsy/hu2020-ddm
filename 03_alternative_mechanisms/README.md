@@ -22,7 +22,7 @@ HSSM、JAX 和 NumPyro 拟合层级模型，a 表示初始半间距。每个模�
 
 ## 比较与输出
 
-- 共用四条件参数表、两种身份内的效价差与交互、留出 CRF、Match 选择率、P90 和 10 ms 联合密度图。[实测行为曲线](../02_reanalysis_2026/outputs/ndt_by_shape/observed_crf_caf.pdf)集中在第二部分。两条路线的 heldout_predictions.csv.gz 均记录建模表行号 trial_id（从 0 开始）、被试、模型、抽样位置、刺激、选择和秒数。HSSM 保留链号。
+- 共用四条件参数表、两种身份内的效价差与交互、留出 CRF、Match 选择率、P90 和 10 ms 联合密度图。第二部分汇总了[实测 CRF 与 CAF](../02_reanalysis_2026/outputs/ndt_by_shape/observed_crf_caf.csv)及[实测与模拟选择率差](../02_reanalysis_2026/outputs/ndt_by_shape/single_parameter_crf_contrasts.pdf)。两条路线的 heldout_predictions.csv.gz 均记录建模表行号 trial_id（从 0 开始）、被试、模型、抽样位置、刺激、选择和秒数。HSSM 保留链号。
 - 固定相同后验参数，比较预测时有无作答窗口的误差，再看各路线内的模型改善。第一步没有重新拟合无窗口模型。路线一的窗口分析取被试内各条件的 P90，路线二按刺激和按键汇总 P90，二者的误差不能直接相减。
 - 路线一用模拟样本核密度估计计算 LPD，路线二直接对窗口条件密度做后验积分。两种数值方法及估计层次不同，仅比较各路线内部的预测。当前尚无四个 t 版本的正式模型结果。
 
