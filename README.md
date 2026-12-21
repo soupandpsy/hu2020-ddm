@@ -4,12 +4,12 @@ Hu 等人（2020）发现，与 Bad-self 相比，人们对 Good-self 的匹配�
 
 ## 当前分析
 
-第二、三部分按四种形状估计非决策时间。每名被试有 4 个 t，同一形状的匹配与不匹配共用一个 t。当前已核对实测行为、模拟器和似然。新版尚无正式训练或采样结果，无法据此判定模型优劣。
+第二、三部分按四种形状估计非决策时间。每名被试有 4 个 t，同一形状的匹配与不匹配共用一个 t。第二部分已完成实测拟合。M2 的平均 DIC 较低，M1 在本次留出试次上的选择率和反应时预测误差略低。独立参数恢复实验尚未运行。第三部分已完成模拟器和似然检查，尚无四个 t 设定下的正式拟合结果。
 
 | 分析 | 研究问题 | 当前可查的结果 |
 | --- | --- | --- |
 | [第一部分 · 原研究复现](01_reproduction_2020/README.md) | 能否复现行为及三项任务的漂移率差异？ | [行为结果](01_reproduction_2020/outputs/behavior/) · [Matching 漂移率](01_reproduction_2020/outputs/matching/Figure_4A.pdf) |
-| [第二部分 · HDDM](02_reanalysis_2026/README.md) | 决策起点是否随形状变化？能否分开恢复起点、刺激敏感度和漂移偏移？ | [实测 CRF、CAF 与效价差](02_reanalysis_2026/outputs/ndt_by_shape/observed_crf_caf.pdf) · [配对区间](02_reanalysis_2026/outputs/ndt_by_shape/observed_crf_caf_contrasts.csv) |
+| [第二部分 · HDDM](02_reanalysis_2026/README.md) | 决策起点是否随形状变化？按形状估计起点能否改善留出预测？ | [已运行的 Notebook](02_reanalysis_2026/scripts/02_static_v_dc.ipynb) · [四条件参数](02_reanalysis_2026/outputs/ndt_by_shape/parameter_posterior_by_shape.pdf) · [单参数模拟](02_reanalysis_2026/outputs/ndt_by_shape/single_parameter_crf_overlay.pdf) · [留出误差](02_reanalysis_2026/outputs/ndt_by_shape/heldout_prediction.csv) · [实测 CRF、CAF 与效价差](02_reanalysis_2026/outputs/ndt_by_shape/observed_crf_caf.pdf) · [配对区间](02_reanalysis_2026/outputs/ndt_by_shape/observed_crf_caf_contrasts.csv) |
 | [路线一 · BayesFlow](03_alternative_mechanisms/scripts/03_levy_flight_bayesflow.ipynb) | 允许证据跳跃能否改善预测？ | [Wiener 参照、近高斯极限和步长检查](03_alternative_mechanisms/outputs/levy/individual_window_ndt_by_shape/simulator_validation.csv) |
 | [路线二 · HSSM](03_alternative_mechanisms/scripts/03_collapsing_boundary_hssm.ipynb) | 允许边界收缩能否改善预测？ | [似然、积分与梯度检查](03_alternative_mechanisms/outputs/collapsing/m2_centered_ndt_shape/likelihood_validation.csv) |
 

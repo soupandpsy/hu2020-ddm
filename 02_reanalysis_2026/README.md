@@ -21,11 +21,52 @@ Hu 等人（2020）正式实验的 Matching 任务中，好／坏 × 自我／�
 
 42 人的 19,599 个拟合试次在被试、形状和刺激内分四组。最快一组中，Good-self 相对 Bad-self 的命中率高 16.70 个百分点，误报率高 8.35 个百分点。两类刺激等权时，选择 Match 的比例高 12.52 个百分点，逐点 95% 配对 Bootstrap 区间为 [8.04, 16.81]。重抽 10,000 次，未校正多重比较。这些差值不能单独识别偏差来源。
 
-- 第 5.1 节设 run_recovery = True 可单独检验五种已知效应情境。先运行第 1 至 3 节的定义，再运行第 5.1 节。默认关闭，每种情境 20 次独立重复合计 200 次四链拟合，适合初步检查。模型恢复按 DIC 比较起点结构，另报诊断合格数、参数偏差、绝对误差、覆盖率及零效应误报率。
-- 第 5.5 节在同一组 M2 个人后验内逐项改变参数，显示相对共同参考曲线的差值。第 6 节用完整模型预测其余 4,929 个试次。
-- 两个模型各 4 条链，每链 10,000 次，舍弃前 1,000 次。按模型和链保存到 outputs/ndt_by_shape/chains/4t_v1。复算时在原容器路径设置 reuse_chains = True。检查参数与差值的秩标准化分链 R̂、主体和尾部 ESS、MCSE 及轨迹。逐链 DIC 报告均值和范围，每链 125 组抽样共同计算节点级 PPC-MSE。
+## 正式拟合结果 · 每人 4 个 t
+
+M1 与 M2 各运行 4 条独立链，每链抽样 10,000 次，舍弃前 1,000 次。每个模型保留 36,000 次后验抽样。两模型最高 R̂ 分别为 1.00071 和 1.00071，全部诊断项的主体 ESS 最低为 6,308，尾部 ESS 最低为 11,426。[采样诊断](outputs/ndt_by_shape/mcmc_diagnostics.csv) · [链轨迹](outputs/ndt_by_shape/trace_diagnostics.pdf)
+
+### M2 参数差异
+
+表中为组层差值的后验均值和 95% 等尾可信区间。交互项为自我条件的效价差减去他人条件的效价差。
+
+| 参数 | Good-self − Bad-self | 身份 × 效价 |
+| --- | ---: | ---: |
+| 相对起点 z | 0.0398 [0.0145, 0.0652] | 0.0076 [−0.0281, 0.0432] |
+| 刺激敏感度 v | 0.405 [0.189, 0.619] | 0.584 [0.280, 0.885] |
+| 漂移偏移 dc | 0.287 [0.059, 0.515] | 0.236 [−0.081, 0.551] |
+| 非决策时间 t（ms） | −24.57 [−76.18, 26.98] | 13.86 [−59.22, 87.17] |
+
+Good-self 和 Bad-self 的组层起点分别为 0.5875 和 0.5477。两者的起点差为正，起点的身份与效价交互区间包含零。刺激敏感度的交互区间高于零。dc 由两类刺激的漂移率换算得到，也可能反映刺激难度差异。
+
+[参数及区间图](outputs/ndt_by_shape/parameter_posterior_by_shape.pdf) · [各条件估计](outputs/ndt_by_shape/parameter_posterior_by_shape.csv) · [配对差值与交互](outputs/ndt_by_shape/parameter_contrasts_by_shape.csv) · [起点后验](outputs/ndt_by_shape/z_posterior.csv)
+
+### 条件反应函数
+
+- [预设参数的选择率](outputs/ndt_by_shape/forward_crf_levels.pdf)和[实测与理论效价差](outputs/ndt_by_shape/forward_crf.pdf)展示固定参数下的理论预测。
+- [M2 单参数模拟](outputs/ndt_by_shape/single_parameter_crf_overlay.pdf)使用每条链的 25 组个人后验参数。各列对应四种形状，三行依次呈现合并选择率、命中率和误报率。灰线为个人参考，彩线分别替换起点、漂移偏移和刺激敏感度。[模拟差值](outputs/ndt_by_shape/single_parameter_crf_contrasts.pdf)
+- [留出 CRF](outputs/ndt_by_shape/heldout_crf.pdf)使用各模型的完整后验参数预测同一批被试的 4,929 个留出试次。[分刺激差值表](outputs/ndt_by_shape/heldout_crf_contrasts.csv)
+
+### 拟合与留出预测
+
+| 指标 | M1 | M2 |
+| --- | ---: | ---: |
+| 拟合试次 DIC（四链均值） | −365.43 | −532.32 |
+| 拟合试次 PPC-MSE | 0.005170 | 0.005252 |
+| 留出选择率 MAE（百分点） | 3.67 | 3.77 |
+| 留出 RT 分位数 MAE（ms） | 110.80 | 110.92 |
+| 留出 RT 第 90 百分位 MAE（ms） | 241.90 | 244.30 |
+
+M2 的平均 DIC 较低。M1 的节点级 PPC-MSE 和本次留出划分的三项 MAE 略低。这些预测误差差值仅描述本次留出划分。两模型均未显式建模作答截止时间。
+
+[分链评分](outputs/ndt_by_shape/fit_model_comparison_by_chain.csv) · [拟合指标](outputs/ndt_by_shape/fit_model_comparison.csv) · [留出误差](outputs/ndt_by_shape/heldout_prediction.csv) · [八条件联合密度](outputs/ndt_by_shape/heldout_rt_density_by_condition.pdf)
+
+### 参数与模型恢复
+
+第 5.1 节的独立恢复实验默认关闭，本次未运行。五种情境各重复 20 次，每次分别拟合 M1 和 M2，共 200 次四链拟合。模型恢复检验起点结构，参数恢复检验各组层差值。运行时将 `run_recovery` 设为 `True`。
 
 ## 运行
+
+模型及抽样数据库保存在 `outputs/ndt_by_shape/chains/4t_v1/`。已有完整链时，在相同容器路径下设置 `reuse_chains = True` 可重新生成诊断及后验预测。默认设置将重新拟合。
 
 从**仓库根目录**在 PowerShell 运行以下命令。容器会同时读到第一部分的 [Matching 试次表](../01_reproduction_2020/data/derived/matching_hddm.csv)，并将结果写入本部分的 [outputs/ndt_by_shape/](outputs/ndt_by_shape/)。
 
@@ -38,7 +79,7 @@ docker run --rm --mount "type=bind,source=$($PWD.Path),target=/work" `
 
 ## 历史结果 · 每人 8 个 t
 
-以下数值和输出来自[早期执行版本](https://github.com/soupandpsy/hu2020-ddm/blob/322942d515d3f36b537da56b26cffe193b3e6c4b/02_reanalysis_2026/scripts/02_static_v_dc.ipynb)。四个 t 的新版尚未正式拟合。
+以下数值和输出来自[早期执行版本](https://github.com/soupandpsy/hu2020-ddm/blob/322942d515d3f36b537da56b26cffe193b3e6c4b/02_reanalysis_2026/scripts/02_static_v_dc.ipynb)。与上文的四个 t 模型使用不同的非决策时间设定。
 
 M2 中，Good-self 和 Bad-self 的组层起点均值分别为 0.5845 和 0.5390，二者的后验差值为 0.0455，95% 可信区间为 [0.0201, 0.0710]。Good-self 的起点更靠近 Match 边界。[四条件起点图](outputs/z_by_condition.pdf) · [自我条件差值图](outputs/z_self_contrast.pdf) · [后验表](outputs/z_posterior.csv)
 
