@@ -1,31 +1,56 @@
-# 第二部分 · 刺激编码再分析
+# 第二部分　形状的身份和效价如何影响匹配判断？
 
-Hu 等人（2020）正式实验的 Matching 任务中，好／坏 × 自我／他人这四种形状条件是否具有不同的决策起点？条件起点能否提高对同一批被试新试次的预测精度？
+[分析 Notebook](scripts/02_static_v_dc.ipynb) 研究 Hu 等人（2020）正式实验中的匹配任务。每名被试在四种形状上的决策起点是否相同？允许起点随形状变化，能否改善对同一被试新试次的预测？
 
-## 当前模型与数据
+**主要结果**　Good-self 的起点比 Bad-self 更靠近 Match 边界，刺激敏感度和漂移偏移也更高。允许起点随形状变化后，M2 的 DIC 较低，但本次留出预测的误差未降低。
 
-[第二部分 Notebook](scripts/02_static_v_dc.ipynb) 读取[第一部分的建模表](../01_reproduction_2020/data/derived/matching_hddm.csv)。正确选项 stim 与实际按键 response 均用 1 表示 Match，0 表示 Mismatch。保留有效的正确与错误作答。每人按八种试次条件分层留出约 20%，随机种子为 2026。
+## 数据与选择曲线
 
-| 每人参数 | M1 | M2 |
-| --- | --- | --- |
-| 漂移系数 | 8，匹配状态 × 形状 | 8，匹配状态 × 形状 |
-| 起点 z | 1 | 4，按形状 |
-| 非决策时间 t | 4，按形状 | 4，按形状 |
-| 边界间距 a | 1 | 1 |
+[第一部分的建模表](../01_reproduction_2020/data/derived/matching_hddm.csv) 共 42 人、24,528 个有效试次，包括正确和错误作答。`stim` 表示实际匹配状态，`response` 表示被试选择。两者都用 1 表示 Match，0 表示 Mismatch。每名被试在每种形状与匹配状态内留出约 20% 试次，随机种子为 2026。两模型共用 19,599 个拟合试次和 4,929 个留出试次。
 
-朝 Match 为正。以 v_match 和 v_mismatch_signed 表示两种实际刺激的有符号漂移率，二者之差的一半为 v_sensitivity，之和的一半为 dc。自我条件的差值满足 delta_v_match = delta_v_sensitivity + delta_dc。两种刺激的难度差也影响 dc。参数表同时给出 Self、Other 各自的效价差及其交互，t 的比较以毫秒计。
+### 总体条件反应函数（CRF）
 
-## 实测行为与预测
+[第 1.1 节的选择曲线](outputs/ndt_by_shape/crf_simulation_observed.pdf)横轴按不同试次的反应时从快到慢分为四组，纵轴为选择 Match 的比例。黑点是合并所有形状的实测值。四条线用拟合集中匹配和不匹配刺激的实际比例加权，分别划分四分位组。预测均设边界间距 a = 1、刺激敏感度 v = 1、非决策时间 t = 0.28 秒。下表的 z、dc 是拟合前的预设值。
+
+| 情境 | z | dc | 最快组 | 最慢组 |
+| --- | ---: | ---: | ---: | ---: |
+| 中性参考 | 0.50 | 0.00 | 50.1% | 50.1% |
+| 仅起点偏移 | 0.60 | 0.00 | 78.4% | 48.0% |
+| 仅漂移偏移 | 0.50 | 0.30 | 57.1% | 54.3% |
+| 起点和漂移同时偏移 | 0.60 | 0.30 | 83.5% | 52.3% |
+| 实测 | — | — | 67.7% | 42.8% |
+
+起点 z 决定每个试次从哪里开始积累，初始优势通常在快反应中更明显。漂移偏移 dc 在积累期间持续改变平均漂移率。两者同时改变时，选择曲线也会下降。实测最快组和最慢组中，实际匹配的刺激分别占 64.6% 和 41.4%，因此总体趋势也受刺激构成影响。
+
+[四种前向预测](outputs/ndt_by_shape/matching_crf_forward.csv) · [实测选择率与刺激比例](outputs/ndt_by_shape/observed_crf_pooled.csv)
+
+### 按形状比较选择率和正确率
+
+第 1.1.3 节在每名被试的每种形状、每类刺激内分别按反应时分四组。对两类刺激和被试依次等权平均，得到条件反应函数（CRF）与条件正确率函数（CAF）。最快组中，Good-self 相对 Bad-self 的命中率高 16.70 个百分点，误报率高 8.35 个百分点。两类刺激等权时，选择 Match 的比例高 12.52 个百分点，95% 配对 Bootstrap 区间为 [8.04, 16.81]。以被试为单位重抽 10,000 次，区间按各点计算，未校正多重比较。
 
 [平衡 CRF 和 CAF](outputs/ndt_by_shape/observed_crf_caf.csv) · [分刺激比例](outputs/ndt_by_shape/observed_crf_caf_by_stimulus.csv) · [差值和区间](outputs/ndt_by_shape/observed_crf_caf_contrasts.csv)
 
-42 人的 19,599 个拟合试次在被试、形状和刺激内分四组。最快一组中，Good-self 相对 Bad-self 的命中率高 16.70 个百分点，误报率高 8.35 个百分点。两类刺激等权时，选择 Match 的比例高 12.52 个百分点，逐点 95% 配对 Bootstrap 区间为 [8.04, 16.81]。重抽 10,000 次，未校正多重比较。这些差值不能单独识别偏差来源。
+## 两个模型如何估计决策参数
 
-## 正式拟合结果 · 每人 4 个 t
+第 2 节使用 `HDDMStimCoding`。上边界代表 Match，下边界代表 Mismatch。每次从 az 开始积累，反应时为决策时间与非决策时间之和。两个模型均按四种形状估计 t，同一形状的两种匹配状态共用一个 t。
+
+| 每名被试的参数 | M1 共享起点 | M2 条件起点 |
+| --- | --- | --- |
+| 漂移系数 | 8 个，形状 × 匹配状态 | 8 个，形状 × 匹配状态 |
+| 边界间距 a | 1 个 | 1 个 |
+| 非决策时间 t | 4 个 | 4 个 |
+| 相对起点 z | 1 个 | 4 个 |
+| 合计 | 14 个 | 17 个 |
+
+`split_param="v"` 将不匹配刺激的漂移系数取负，使正方向统一指向 Match。对每种形状，以 `v_match` 和 `v_mismatch_signed` 代表两类刺激的有符号漂移率。在每次后验抽样中，二者之差的一半为刺激敏感度，二者之和的一半为漂移偏移 dc。`drift_criterion=False` 表示模型未额外估计独立的 dc 参数。两类刺激的难度差也可能影响 dc。
+
+第 3 节另用五种预设情境说明 Good-self 的单项参数变化如何影响选择。该分析仅改变 Good-self，区别于第 1 节对所有形状使用共同参数的四种情境。[预设参数选择率](outputs/ndt_by_shape/forward_crf_levels.csv) · [理论效价差](outputs/ndt_by_shape/forward_crf.csv)
+
+## 正式拟合结果
 
 M1 与 M2 各运行 4 条独立链，每链抽样 10,000 次，舍弃前 1,000 次。每个模型保留 36,000 次后验抽样。两模型最高 R̂ 分别为 1.00071 和 1.00071，全部诊断项的主体 ESS 最低为 6,308，尾部 ESS 最低为 11,426。[采样诊断](outputs/ndt_by_shape/mcmc_diagnostics.csv) · [链轨迹](outputs/ndt_by_shape/trace_diagnostics.pdf)
 
-### M2 参数差异
+### 四种形状的参数与效价差
 
 表中为组层差值的后验均值和 95% 等尾可信区间。交互项为自我条件的效价差减去他人条件的效价差。
 
@@ -36,15 +61,11 @@ M1 与 M2 各运行 4 条独立链，每链抽样 10,000 次，舍弃前 1,000 �
 | 漂移偏移 dc | 0.287 [0.059, 0.515] | 0.236 [−0.081, 0.551] |
 | 非决策时间 t（ms） | −24.57 [−76.18, 26.98] | 13.86 [−59.22, 87.17] |
 
-Good-self 和 Bad-self 的组层起点分别为 0.5875 和 0.5477。两者的起点差为正，起点的身份与效价交互区间包含零。刺激敏感度的交互区间高于零。dc 由两类刺激的漂移率换算得到，也可能反映刺激难度差异。
+Good-self 与 Bad-self 的组层起点分别为 0.5875 和 0.5477。两者的漂移偏移差为正，但单独看 Good-self，dc 的 95% 可信区间 [−0.035, 0.290] 包含 0。刺激敏感度的身份与效价交互区间高于 0，起点和漂移偏移的交互区间均包含 0。
 
 [参数及区间图](outputs/ndt_by_shape/parameter_posterior_by_shape.pdf) · [各条件估计](outputs/ndt_by_shape/parameter_posterior_by_shape.csv) · [配对差值与交互](outputs/ndt_by_shape/parameter_contrasts_by_shape.csv) · [起点后验](outputs/ndt_by_shape/z_posterior.csv)
 
-### 条件反应函数
-
-- [Good-self 与 Bad-self 的实测及模拟选择率差](outputs/ndt_by_shape/single_parameter_crf_contrasts.pdf)按反应时从快到慢分为四组。左列为命中率差，右列为误报率差。上排为实测差及逐点 95% 配对 Bootstrap 区间。下排为 M2 中分别改变 z、v、dc 的模拟差及逐点 95% 模拟区间。三项效应不能相加。[模拟差值表](outputs/ndt_by_shape/single_parameter_crf_contrasts.csv)
-- 理论预测保留[预设参数的选择率](outputs/ndt_by_shape/forward_crf_levels.csv)和[理论效价差](outputs/ndt_by_shape/forward_crf.csv)。四种形状的单参数模拟分别保存[分刺激结果](outputs/ndt_by_shape/single_parameter_crf.csv)和[合并结果](outputs/ndt_by_shape/single_parameter_crf_pooled.csv)。
-- [留出 CRF 表](outputs/ndt_by_shape/heldout_crf.csv)按形状和反应时分位组列出 4,929 个留出试次的实测选择比例、预测中位数和 95% 预测区间。[分刺激差值表](outputs/ndt_by_shape/heldout_crf_contrasts.csv)
+M2 中，Good-self 相对 Bad-self 的匹配漂移率差 0.6926 等于刺激敏感度差 0.4051 加漂移偏移差 0.2875。[各形状匹配漂移率](outputs/ndt_by_shape/matching_drift_by_shape.csv) · [自我条件的匹配漂移率差](outputs/ndt_by_shape/matching_drift_self_contrast.csv)
 
 ### 拟合与留出预测
 
@@ -62,9 +83,13 @@ M2 的平均 DIC 较低。M1 的节点级 PPC-MSE 和本次留出划分的三项
 
 [八条件联合密度](outputs/ndt_by_shape/heldout_rt_density_by_condition.pdf)采用 10 毫秒分箱，横轴显示 0–2 秒。密度和预测误差均使用完整反应时范围计算。
 
+每个模型从四条链各抽取 25 组参数，共模拟 100 份留出数据。16 种形状、实际匹配状态与按键组合中，两个模型均高估了 P90。由于两模型均未显式处理截止时间，这一现象不能单独确定慢反应误差的来源。
+
+[留出选择率](outputs/ndt_by_shape/heldout_choice_proportions.csv) · [RT 分位数](outputs/ndt_by_shape/heldout_rt_quantiles.csv) · [预测区间](outputs/ndt_by_shape/heldout_ppc.csv) · [留出 CRF](outputs/ndt_by_shape/heldout_crf.csv) · [分刺激差值](outputs/ndt_by_shape/heldout_crf_contrasts.csv)
+
 ### 参数与模型恢复
 
-第 5.1 节的独立恢复实验默认关闭，本次未运行。五种情境各重复 20 次，每次分别拟合 M1 和 M2，共 200 次四链拟合。模型恢复检验起点结构，参数恢复检验各组层差值。运行时将 `run_recovery` 设为 `True`。
+附录 A 的独立恢复实验默认关闭，本次未运行。五种情境各重复 20 次，每次分别拟合 M1 和 M2，共 200 次四链拟合。模型恢复检验起点结构，参数恢复检验各组层差值。需要运行此实验时，将 `run_recovery` 设为 `True`。
 
 ## 运行
 

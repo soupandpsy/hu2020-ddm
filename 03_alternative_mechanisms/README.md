@@ -14,17 +14,28 @@
 
 ## 路线二 · Fixed 与 Collapsing
 
-[HSSM Notebook](scripts/03_collapsing_boundary_hssm.ipynb) · [似然数值检查](outputs/collapsing/m2_centered_ndt_shape/likelihood_validation.csv)
+[HSSM Notebook](scripts/03_collapsing_boundary_hssm.ipynb) · [似然数值检查](outputs/collapsing/m2_4t_both_2400/likelihood_validation.csv)
 
-HSSM、JAX 和 NumPyro 拟合层级模型，a 表示初始半间距。每个模型四条链，每链预热 1,500 次，保留 1,000 次抽样。抽样目录为 outputs/collapsing/m2_centered_ndt_shape。第 3.1 节检查固定边界极限、单边首达关系、总概率和窗口积分、边缘参数及梯度。第 8 节的恢复实验默认关闭。开启 run_recovery 后，每次重复拟合固定、弱、中、强四种情境下的两个候选模型。单次重复只供流程检查。
+HSSM、JAX 和 NumPyro 拟合层级模型。每人有一个初始边界半间距 a。固定模型使用非中心化参数化，收缩模型使用中心化参数化并在全组估计一个收缩角 θ。各模型运行 4 条链，每链预热 1,500 次、保留 2,400 次，每个模型共 9,600 次后验抽样。
+
+后验与统计表保存至 `outputs/collapsing/m2_4t_both_2400/`。Notebook 分别读取 `fixed_fit.nc` 与 `collapsing_fit.nc`，仅拟合缺少后验文件的模型。仓库提供统计表和图，首次运行且没有本地抽样文件时会拟合两个模型。
+
+第 3.1 节检查固定边界极限、单边首达关系、总概率和窗口积分、边缘参数及梯度。附录 A 的恢复实验默认关闭。开启 run_recovery 后，每次重复拟合固定、弱、中、强四种情境下的两个候选模型。单次重复只供流程检查。
 
 留出密度为零时保留原试次和分数，逐项记录 RT 不超过非决策时间、边界已闭合及其他非有限值的次数。按每链四分之一、一半及全部抽样检查预测积分。模型选择需结合诊断和留出表现，正角度先验下不能用角度大于零的后验概率证明收缩。
 
 ## 比较与输出
 
-- 共用四条件参数表、两种身份内的效价差与交互、留出 CRF、Match 选择率、P90 和 10 ms 联合密度图。第二部分汇总了[实测 CRF 与 CAF](../02_reanalysis_2026/outputs/ndt_by_shape/observed_crf_caf.csv)及[实测与模拟选择率差](../02_reanalysis_2026/outputs/ndt_by_shape/single_parameter_crf_contrasts.pdf)。两条路线的 heldout_predictions.csv.gz 均记录建模表行号 trial_id（从 0 开始）、被试、模型、抽样位置、刺激、选择和秒数。HSSM 保留链号。
+- 共用四条件参数表、两种身份内的效价差与交互、留出 CRF、Match 选择率、P90 和 10 ms 联合密度图。第二部分汇总了[实测 CRF 与 CAF](../02_reanalysis_2026/outputs/ndt_by_shape/observed_crf_caf.csv)及[前向预测与实测选择率](../02_reanalysis_2026/outputs/ndt_by_shape/crf_simulation_observed.pdf)。两条路线的 heldout_predictions.csv.gz 均记录建模表行号 trial_id（从 0 开始）、被试、模型、抽样位置、刺激、选择和秒数。HSSM 保留链号。
 - 固定相同后验参数，比较预测时有无作答窗口的误差，再看各路线内的模型改善。第一步没有重新拟合无窗口模型。路线一的窗口分析取被试内各条件的 P90，路线二按刺激和按键汇总 P90，二者的误差不能直接相减。
-- 路线一用模拟样本核密度估计计算 LPD，路线二直接对窗口条件密度做后验积分。两种数值方法及估计层次不同，仅比较各路线内部的预测。当前尚无四个 t 版本的正式模型结果。
+- 路线一用模拟样本核密度估计计算 LPD，路线二直接对窗口条件密度做后验积分。两种数值方法及估计层次不同，仅比较各路线内部的预测。
+
+## 本次结果 · 每人 4 个 t
+
+两条路线均使用同一批 4,929 条留出试次。四种形状的非决策时间在匹配与不匹配之间共享。原始数据、8 个 t 的历史抽样和本次输出分别保存。
+
+- **Gaussian 与 Lévy** 完成 30 轮训练。各模型用 128 名模拟被试评估[参数恢复](outputs/levy/individual_window_ndt_by_shape/parameter_recovery.csv)。个人 t 的平均绝对误差为 46–58 毫秒。Lévy 的每试次平均留出对数预测密度为 0.094，Gaussian 为 −0.115。按被试比较，42 人中有 11 人的 Lévy 评分更高。[四条件参数](outputs/levy/individual_window_ndt_by_shape/parameter_posterior_by_shape.csv) · [分被试评分](outputs/levy/individual_window_ndt_by_shape/heldout_joint_lpd_by_subject.csv) · [预测误差](outputs/levy/individual_window_ndt_by_shape/heldout_errors.csv)
+- **固定与收缩边界** 两模型均通过采样诊断，最大 R̂ 分别为 1.0057 和 1.0019，均无发散。条件 DIC 分别为 −7,809.47 和 −9,887.30。留出试次的 P90 平均绝对误差分别为 90.55 和 59.20 毫秒，Match 选择率平均绝对误差分别为 2.24 和 1.93 个百分点。两模型分别有 3 和 2 条留出试次的预测密度为零，无法用总留出对数预测密度排序。桥采样的对数似然比范围不重叠，未得到可靠的后验模型概率。未运行独立的收缩角恢复实验。[四条件参数](outputs/collapsing/m2_4t_both_2400/parameter_posterior_by_shape.csv) · [采样诊断](outputs/collapsing/m2_4t_both_2400/sampling_summary.csv) · [链轨迹](outputs/collapsing/m2_4t_both_2400/trace_diagnostics.pdf) · [预测误差](outputs/collapsing/m2_4t_both_2400/heldout_model_comparison.csv) · [零密度检查](outputs/collapsing/m2_4t_both_2400/heldout_density_support.csv) · [条件 DIC](outputs/collapsing/m2_4t_both_2400/conditional_dic.csv) · [桥采样](outputs/collapsing/m2_4t_both_2400/posterior_model_probabilities.csv) · [分链诊断](outputs/collapsing/m2_4t_both_2400/chain_diagnostics.csv)
 
 ## 历史结果 · 每人 8 个 t
 

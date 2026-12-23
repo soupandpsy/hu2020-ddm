@@ -1,0 +1,3 @@
+model,heldout_trials,total_lpd,mean_lpd,zero_density_trials
+Gaussian,4929,-565.3151339562712,-0.11469164819563223,0
+Levy,4929,461.5127921058864,0.09363213473440583,0

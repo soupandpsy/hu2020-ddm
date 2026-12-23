@@ -1,0 +1,7 @@
+model,draws_per_chain,total_lpd,zero_trials,paired_finite_trials,mean_abs_change_to_full
+Fixed,600,-inf,3,4926,0.04428905345766169
+Fixed,1200,-inf,3,4926,0.04372379886013067
+Fixed,2400,-inf,3,4926,0.0
+Collapsing,600,-inf,2,4927,0.0060470805014635086
+Collapsing,1200,-inf,2,4927,0.0030109329172437822
+Collapsing,2400,-inf,2,4927,0.0

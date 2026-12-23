@@ -1,0 +1,3 @@
+true_model,simulations,selected_levy_rate,mean_p_levy,accuracy
+Gaussian,128,0.5859375,0.48636279825586826,0.4140625
+Levy,128,0.734375,0.5200496459146962,0.734375

@@ -1,0 +1,3 @@
+metric,Fixed,Collapsing,fixed_minus_collapsing,comparison_ready
+rt_q90_mae_ms,90.55403197663586,59.203270588422285,31.35076138821357,True
+match_choice_mae_pp,2.2386932742383756,1.931273507282373,0.3074197669560026,True

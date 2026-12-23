@@ -1,0 +1,9 @@
+chain,mean_lpd,trials_with_zero_density,model
+1,-inf,4,Fixed
+2,-inf,3,Fixed
+3,-inf,4,Fixed
+4,-inf,3,Fixed
+1,-inf,2,Collapsing
+2,-inf,2,Collapsing
+3,-inf,2,Collapsing
+4,-inf,2,Collapsing

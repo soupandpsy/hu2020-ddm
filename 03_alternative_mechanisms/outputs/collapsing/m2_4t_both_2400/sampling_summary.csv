@@ -1,0 +1,3 @@
+model,max_r_hat,min_ess_bulk,min_ess_tail,all_diagnostics_finite,max_depth_fraction,divergences,comparison_ready,worst_group_t_shape
+Collapsing,1.0019103158921996,3425.376794490012,4900.069036754096,True,0.0,0,True,Bad-self
+Fixed,1.0057432808889075,953.5072205244693,1489.6319033817306,True,0.0,0,True,Bad-self
