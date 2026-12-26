@@ -87,6 +87,12 @@ M2 的平均 DIC 较低。M1 的节点级 PPC-MSE 和本次留出划分的三项
 
 [留出选择率](outputs/ndt_by_shape/heldout_choice_proportions.csv) · [RT 分位数](outputs/ndt_by_shape/heldout_rt_quantiles.csv) · [预测区间](outputs/ndt_by_shape/heldout_ppc.csv) · [留出 CRF](outputs/ndt_by_shape/heldout_crf.csv) · [分刺激差值](outputs/ndt_by_shape/heldout_crf_contrasts.csv)
 
+### 拟合后的条件反应函数
+
+第 6.4 至 6.6 节比较积极自我与消极自我的匹配选择率差。最快组的留出实测差为 12.80 个百分点，M1 和 M2 的预测中位数分别为 3.24 和 6.25 个百分点。单参数模拟沿用 M2 的 100 组个人后验抽样。主图分别展示相对起始点 z 和漂移准则 dc 的条件差异。分刺激图另列基础漂移率 v 的模拟结果，三项结果均保存在 CSV 中。
+
+[完整模型预测与单参数模拟](outputs/ndt_by_shape/posterior_crf_self.pdf) · [命中率与误报率](outputs/ndt_by_shape/posterior_crf_self_by_stimulus.pdf) · [留出预测差值](outputs/ndt_by_shape/heldout_crf_self.csv) · [单参数模拟差值](outputs/ndt_by_shape/m2_crf_self_by_parameter.csv)
+
 ### 参数与模型恢复
 
 附录 A 的独立恢复实验默认关闭，本次未运行。五种情境各重复 20 次，每次分别拟合 M1 和 M2，共 200 次四链拟合。模型恢复检验起点结构，参数恢复检验各组层差值。需要运行此实验时，将 `run_recovery` 设为 `True`。
